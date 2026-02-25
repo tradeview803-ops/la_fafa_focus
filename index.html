@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Avis Clients – TAQWA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --bg: #0c0c0c;
+      --bg2: #111111;
+      --bg3: #161616;
+      --text: #e8e0d0;
+      --text-muted: #8a8070;
+      --border: rgba(201,168,76,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12,12,12,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.2rem, 5vw, 3.5rem);
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-decoration: none;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .nav-links { display: none; }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .nav-icons { display: none; }
+    .hamburger { display: none !important; }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--gold);
+      color: #0c0c0c;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      overflow: hidden;
+      height: 32px;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 4rem;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.2rem, 5vw, 3.5rem) clamp(2rem, 5vw, 4rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 1.1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    /* ── GLOBAL SCORE ── */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      flex-wrap: wrap;
+      padding: 2.5rem clamp(1.2rem, 5vw, 3.5rem);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .score-item { text-align: center; }
+    .score-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .score-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+    .score-divider {
+      width: 1px;
+      height: 60px;
+      background: var(--border);
+    }
+
+    .stars-row { color: var(--gold); font-size: 1.3rem; letter-spacing: 2px; }
+
+    /* ── FILTERS ── */
+    .filters-wrap {
+      padding: 2rem clamp(1.2rem, 5vw, 3.5rem);
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filters-wrap label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 0.3rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.4rem 1.1rem;
+      border-radius: 100px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* ── RATING BREAKDOWN ── */
+    .breakdown-section {
+      padding: 0 clamp(1.2rem, 5vw, 3.5rem) 3rem;
+    }
+
+    .breakdown-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 420px;
+    }
+
+    .breakdown-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .bar-label { font-size: 0.8rem; color: var(--text-muted); width: 30px; flex-shrink: 0; }
+    .bar-track {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      transform-origin: left;
+      animation: barGrow 1s 0.5s ease both;
+      transform: scaleX(0);
+    }
+    @keyframes barGrow { to { transform: scaleX(1); } }
+    .bar-count { font-size: 0.75rem; color: var(--text-muted); width: 28px; text-align: right; flex-shrink: 0; }
+
+    /* ── REVIEWS GRID ── */
+    .reviews-section {
+      padding: 0 clamp(1.2rem, 5vw, 3.5rem) 5rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .review-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .reviewer-info { display: flex; align-items: center; gap: 0.8rem; }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dim), rgba(201,168,76,0.3));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .reviewer-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .verified-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: #5cb87a;
+      background: rgba(92,184,122,0.1);
+      border: 1px solid rgba(92,184,122,0.25);
+      border-radius: 100px;
+      padding: 0.2rem 0.6rem;
+      white-space: nowrap;
+    }
+
+    .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; }
+
+    .review-product {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border-radius: 100px;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .review-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* FEATURED big review */
+    .review-card.featured {
+      grid-column: span 2;
+      border-color: rgba(201,168,76,0.35);
+      background: linear-gradient(135deg, var(--bg2) 0%, rgba(201,168,76,0.04) 100%);
+    }
+    @media (max-width: 700px) {
+      .review-card.featured { grid-column: span 1; }
+    }
+
+    .featured-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0.5rem 0 1rem;
+    }
+
+    /* ── WRITE REVIEW CTA ── */
+    .write-review-section {
+      padding: 4rem clamp(1.2rem, 5vw, 3.5rem);
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .write-review-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 300;
+      margin-bottom: 0.8rem;
+    }
+    .write-review-section h2 em { font-style: italic; color: var(--gold); }
+
+    .write-review-section p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+    .modal h3 em { font-style: italic; color: var(--gold); }
+    .modal p.subtitle { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 2rem; }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--gold); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .star-selector { display: flex; gap: 0.5rem; margin-top: 0.3rem; }
+    .star-selector span {
+      font-size: 1.6rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s, transform 0.15s;
+    }
+    .star-selector span.active,
+    .star-selector span:hover { color: var(--gold); transform: scale(1.15); }
+
+    .modal-actions { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+    .btn-cancel {
+      flex: 1;
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      transition: border-color 0.2s;
+    }
+    .btn-cancel:hover { border-color: var(--gold); color: var(--text); }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: #0c0c0c;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-primary.submit-btn { flex: 2; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 3rem clamp(1.2rem, 5vw, 3.5rem) 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .footer-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    footer h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    footer ul a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.83rem;
+      transition: color 0.2s;
+    }
+    footer ul a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 1.2rem clamp(1.2rem, 5vw, 3.5rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .payment-icons { display: flex; gap: 0.5rem; }
+    .payment-icon {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE NAV ── */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .mobile-menu {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem;
+        display: none;
+        flex-direction: column;
+        gap: 1.2rem;
+        z-index: 99;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 1rem;
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+
+      .score-divider { display: none; }
+      .breakdown-card { max-width: 100%; }
+    }
+
+    /* success state */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .success-msg .checkmark {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .success-msg h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .success-msg p { color: var(--text-muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="/" class="nav-logo">TAQWA</a>
+  <ul class="nav-links">
+    <li><a href="/">Accueil</a></li>
+    <li><a href="/collections/all">Collection</a></li>
+    <li><a href="/pages/avis">Avis</a></li>
+    <li><a href="/pages/contact">Contact</a></li>
+  </ul>
+  <div class="nav-icons">
+    <span>♡</span>
+    <span>🛒</span>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+
+
+<!-- ticker removed -->
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-badge">✦ Avis vérifiés</div>
+  <h1>Ce que disent<br><em>nos clients</em></h1>
+  <p>Des hommes qui ont choisi l'élégance islamique moderne. Leurs mots valent mieux que les nôtres.</p>
+</section>
+
+<!-- ── SCORE BAR ── -->
+<div class="score-bar">
+  <div class="score-item">
+    <div class="score-number">4.9</div>
+    <div class="stars-row">★★★★★</div>
+    <div class="score-label">Note globale</div>
+  </div>
+  <div class="score-divider"></div>
+  <div class="score-item">
+    <div class="score-number">127</div>
+    <div class="score-label">Avis vérifiés</div>
+  </div>
+  <div class="score-divider"></div>
+  <div class="score-item">
+    <div class="score-number">98%</div>
+    <div class="score-label">Recommandent</div>
+  </div>
+  <div class="score-divider"></div>
+  <div class="score-item">
+    <div class="score-number">500+</div>
+    <div class="score-label">Clients satisfaits</div>
+  </div>
+</div>
+
+<!-- ── FILTERS + BREAKDOWN ── -->
+<div class="filters-wrap">
+  <label>Filtrer :</label>
+  <button class="filter-btn active" onclick="filterReviews('all', this)">Tous (127)</button>
+  <button class="filter-btn" onclick="filterReviews('5', this)">★★★★★ (119)</button>
+  <button class="filter-btn" onclick="filterReviews('4', this)">★★★★ (6)</button>
+  <button class="filter-btn" onclick="filterReviews('beige', this)">Beige</button>
+  <button class="filter-btn" onclick="filterReviews('blanc', this)">Blanc</button>
+  <button class="filter-btn" onclick="filterReviews('gris', this)">Gris</button>
+  <button class="filter-btn" onclick="filterReviews('vert', this)">Vert</button>
+</div>
+
+<div class="breakdown-section">
+  <div class="breakdown-card">
+    <h3>Répartition des notes</h3>
+    <div class="bar-row">
+      <div class="bar-label">5 ★</div>
+      <div class="bar-track"><div class="bar-fill" style="width:94%"></div></div>
+      <div class="bar-count">119</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">4 ★</div>
+      <div class="bar-track"><div class="bar-fill" style="width:5%"></div></div>
+      <div class="bar-count">6</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">3 ★</div>
+      <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+      <div class="bar-count">2</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">2 ★</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+      <div class="bar-count">0</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">1 ★</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+      <div class="bar-count">0</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── REVIEWS GRID ── -->
+<section class="reviews-section">
+  <h2 class="section-title">Avis <em>récents</em></h2>
+  <div class="reviews-grid" id="reviewsGrid">
+
+    <!-- FEATURED -->
+    <div class="review-card featured" data-product="beige" data-stars="5">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="avatar">A</div>
+          <div>
+            <div class="reviewer-name">Abdellah M.</div>
+            <div class="reviewer-meta">Bordeaux · Il y a 3 jours</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ Achat vérifié</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-product">Qamis Beige</span>
+      <p class="featured-quote">"Qualité vraiment top, j'ai commandé le beige et il est magnifique. Le tissu est très doux et la coupe est parfaite. Je recommande à 100% !"</p>
+      <div class="review-date">Publié le 22 février 2026</div>
+    </div>
+
+    <div class="review-card" data-product="blanc" data-stars="5">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="avatar">Y</div>
+          <div>
+            <div class="reviewer-name">Youssef B.</div>
+            <div class="reviewer-meta">Paris · Il y a 1 semaine</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ Achat vérifié</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-product">Qamis Blanc</span>
+      <p class="review-text">Le blanc est impeccable pour la Jumu'ah. Livraison rapide, emballage soigné. Je vais commander les autres couleurs.</p>
+      <div class="review-date">Publié le 18 février 2026</div>
+    </div>
+
+    <div class="review-card" data-product="gris" data-stars="5">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="avatar">H</div>
+          <div>
+            <div class="reviewer-name">Hamza K.</div>
+            <div class="reviewer-meta">Lyon · Il y a 2 semaines</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ Achat vérifié</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-product">Qamis Gris</span>
+      <p class="review-text">Superbe qamis gris, très élégant. Mes frères m'ont tous demandé d'où il venait. Taqwa Store c'est de la qualité !</p>
+      <div class="review-date">Publié le 11 février 2026</div>
+    </div>
+
+    <div class="review-card" data-product="vert" data-stars="5">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="avatar">I</div>
+          <div>
+            <div class="reviewer-name">Ibrahim S.</div>
+            <div class="reviewer-meta">Marseille · Il y a 3 semaines</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ Achat vérifié</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-product">Qamis Vert</span>
+      <p class="review-text">Le vert est sublime, une couleur très apaisante. La matière respire bien même l'été. Commande reçue en 3 jours chrono.</p>
+      <div class="review-date">Publié le 5 février 2026</div>
+    </div>
+
+    <div class="review-card" data-product="beige" data-stars="5">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="avatar">O</div>
+          <div>
+            <div class="reviewer-name">Omar R.</div>
+            <div class="reviewer-meta">Lille · Il y a 1 mois</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ Achat vérifié</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-product">Qamis Beige</span>
+      <p class="review-text">Vraiment très satisfait. Le tissu est premium, la coupe tombe parfaitement. Je l'ai porté pour la prière du vendredi et j'ai reçu plein de compliments.</p>
+      <div class="review-date">Publié le 28 janvier 2026</div>
+    </div>
+
+    <div class="review-card" data-product="blanc" data-stars="5">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="avatar">M</div>
+          <div>
+            <div class="reviewer-name">Mohamed T.</div>
+            <div class="reviewer-meta">Strasbourg · Il y a 1 mois</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ Achat vérifié</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-product">Qamis Blanc</span>
+      <p class="review-text">Qamis blanc magnifique, idéal pour le mariage de mon frère. Service client réactif et livraison ultra rapide. Bravo TAQWA !</p>
+      <div class="review-date">Publié le 20 janvier 2026</div>
+    </div>
+
+    <div class="review-card" data-product="gris" data-stars="4">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="avatar">B</div>
+          <div>
+            <div class="reviewer-name">Bilal N.</div>
+            <div class="reviewer-meta">Nantes · Il y a 5 semaines</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ Achat vérifié</span>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+      <span class="review-product">Qamis Gris</span>
+      <p class="review-text">Très bonne qualité dans l'ensemble. Le gris est élégant et moderne. Je retire une étoile car la taille est légèrement grande, pensez à prendre une taille en dessous.</p>
+      <div class="review-date">Publié le 15 janvier 2026</div>
+    </div>
+
+    <div class="review-card" data-product="vert" data-stars="5">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <div class="avatar">R</div>
+          <div>
+            <div class="reviewer-name">Rachid A.</div>
+            <div class="reviewer-meta">Toulouse · Il y a 6 semaines</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ Achat vérifié</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-product">Qamis Vert</span>
+      <p class="review-text">Un achat que je ne regrette absolument pas. Le qamis vert est unique, très bien coupé. J'en ai commandé un deuxième en beige !</p>
+      <div class="review-date">Publié le 10 janvier 2026</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── WRITE REVIEW CTA ── -->
+<section class="write-review-section">
+  <h2>Partagez votre <em>expérience</em></h2>
+  <p>Votre avis aide d'autres hommes à faire le bon choix.</p>
+  <button class="btn-primary" onclick="openModal()">✦ Laisser un avis</button>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <span class="footer-logo">TAQWA</span>
+    <p class="footer-desc">Des vêtements islamiques élégants et modernes. Qualité premium, style intemporel, livraison rapide.</p>
+  </div>
+  <div>
+    <h4>Navigation</h4>
+    <ul>
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/collections/all">Collection</a></li>
+      <li><a href="/pages/contact">Contact</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Service Client</h4>
+    <ul>
+      <li><a href="/policies/shipping-policy">Livraison</a></li>
+      <li><a href="/policies/refund-policy">Retours & Échanges</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Légal</h4>
+    <ul>
+      <li><a href="/policies/legal-notice">Mentions légales</a></li>
+      <li><a href="/policies/privacy-policy">Confidentialité</a></li>
+      <li><a href="/policies/terms-of-service">CGV</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <span>© 2026 TAQWA — Tous droits réservés</span>
+  <div class="payment-icons">
+    <span class="payment-icon">VISA</span>
+    <span class="payment-icon">MC</span>
+    <span class="payment-icon">PAYPAL</span>
+    <span class="payment-icon">CB</span>
+  </div>
+</div>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <div id="formContent">
+      <h3>Votre <em>avis</em></h3>
+      <p class="subtitle">Partagez votre expérience avec la communauté TAQWA.</p>
+
+      <div class="form-group">
+        <label>Votre note</label>
+        <div class="star-selector" id="starSelector">
+          <span onclick="setStars(1)">★</span>
+          <span onclick="setStars(2)">★</span>
+          <span onclick="setStars(3)">★</span>
+          <span onclick="setStars(4)">★</span>
+          <span onclick="setStars(5)">★</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Prénom et initiale</label>
+        <input type="text" placeholder="Ex : Abdellah M." />
+      </div>
+
+      <div class="form-group">
+        <label>Produit acheté</label>
+        <select>
+          <option value="">Choisir un qamis…</option>
+          <option>Qamis Beige</option>
+          <option>Qamis Blanc</option>
+          <option>Qamis Gris</option>
+          <option>Qamis Vert</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Votre avis</label>
+        <textarea placeholder="Dites-nous ce que vous avez pensé du tissu, de la coupe, de la livraison…"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+        <button class="btn-primary submit-btn" onclick="submitReview()">✦ Publier mon avis</button>
+      </div>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="checkmark">✦</div>
+      <h4>Merci pour votre avis !</h4>
+      <p>Votre retour sera publié après vérification. Barak Allahu fikoum.</p>
+      <br/>
+      <button class="btn-primary" onclick="closeModal()" style="margin:0 auto;">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Modal
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    // reset
+    setTimeout(() => {
+      document.getElementById('formContent').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      setStars(0);
+    }, 300);
+  }
+  function closeOnOverlay(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  // Stars
+  let selectedStars = 0;
+  function setStars(n) {
+    selectedStars = n;
+    const stars = document.querySelectorAll('#starSelector span');
+    stars.forEach((s, i) => s.classList.toggle('active', i < n));
+  }
+
+  // Submit
+  function submitReview() {
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  // Filter
+  function filterReviews(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.review-card').forEach(card => {
+      if (type === 'all') {
+        card.style.display = '';
+      } else if (['5','4','3'].includes(type)) {
+        card.style.display = card.dataset.stars === type ? '' : 'none';
+      } else {
+        card.style.display = card.dataset.product === type ? '' : 'none';
+      }
+    });
+  }
+
+  // Animate bars on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.animation = 'barGrow 1s ease both';
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.bar-fill').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
